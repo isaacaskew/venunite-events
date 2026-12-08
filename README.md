@@ -27,10 +27,13 @@ daily allowance per source IP. Clients must retain the server-issued session
 to keep a session allowance. Free keys have a 10,000-result-row daily allowance
 per account. The two access modes use the same event search and coverage.
 
-Commercial products, bulk extraction, and REST API use require the appropriate
-paid plan. Check the [MCP page](https://venunite.com/developers/mcp) for current
-limits and the [service terms](https://venunite.com/terms) for permitted use.
-No signup is required to try personal event search.
+Personal MCP search is free without signup. Eligible verified accounts can
+separately [try the REST API](https://venunite.com/developers/data-api) for
+7 days or 1,000 delivered event rows, whichever comes first. The trial requires
+no credit card and ends without an automatic charge. Ongoing REST access,
+commercial products, and bulk extraction require the appropriate paid plan.
+See the [MCP limits](https://venunite.com/developers/mcp) and
+[service terms](https://venunite.com/terms).
 
 ## Gemini CLI
 
