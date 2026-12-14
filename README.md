@@ -116,6 +116,8 @@ the tool list in its MCP controls.
 | --- | --- | --- |
 | `search_events` | Searches event facts and source links using location, date and interest filters | None, subject to fair-use limits |
 | `create_ticket_handoff` | Creates an attributed, preview-safe link for a selected event | A VenuNite live API key |
+| `create_calendar_draft` | Prepares an editable calendar draft and preview link from interests, an area and time windows. It saves and subscribes nothing | None |
+| `create_interest_calendar` | Creates no-sign-in calendar subscription links for chosen interests. The user decides whether to subscribe in their calendar app | None |
 
 Clients that discover every server tool will see `create_ticket_handoff`, but
 anonymous calls to it return `authentication_required`. Search results already
