@@ -146,6 +146,18 @@ local files, calendars, or email access.
 Use a specific city and date window. Verify current event details with the
 linked venue or organizer; an empty search means no matching served events.
 
+## Code examples
+
+Ready-to-run examples with offline tests are in [`examples/`](examples/):
+
+- [Call the MCP server from Python](examples/mcp/python/search_events.py) or
+  [from Node](examples/mcp/typescript/search-events.mjs), keyless, for your own
+  agent or script.
+- [Every event near a point, or a family-events calendar (.ics) for a city](examples/rest/python/venunite_rest.py),
+  using the REST API with the Python standard library.
+- A [Postman collection](examples/postman/venunite-events-api.postman_collection.json)
+  for the REST API.
+
 ## Development
 
 The server runs on VenuNite infrastructure; this repository contains only

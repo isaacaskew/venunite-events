@@ -3,3 +3,7 @@
 .env.*
 node_modules/
 *.log
+__pycache__/
+package-lock.json
+nearby-events.json
+family-events.ics
