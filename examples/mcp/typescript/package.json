@@ -1,0 +1,17 @@
+{
+  "name": "venunite-mcp-example",
+  "private": true,
+  "type": "module",
+  "description": "Call the VenuNite MCP server from Node.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node search-events.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "zod": "^3.25.0 || ^4.0.0"
+  }
+}

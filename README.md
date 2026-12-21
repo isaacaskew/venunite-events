@@ -116,6 +116,8 @@ the tool list in its MCP controls.
 | --- | --- | --- |
 | `search_events` | Searches event facts and source links using location, date and interest filters | None, subject to fair-use limits |
 | `create_ticket_handoff` | Creates an attributed, preview-safe link for a selected event | A VenuNite live API key |
+| `create_calendar_draft` | Prepares an editable calendar draft and preview link from interests, an area and time windows. It saves and subscribes nothing | None |
+| `create_interest_calendar` | Creates no-sign-in calendar subscription links for chosen interests. The user decides whether to subscribe in their calendar app | None |
 
 Clients that discover every server tool will see `create_ticket_handoff`, but
 anonymous calls to it return `authentication_required`. Search results already
@@ -145,6 +147,18 @@ local files, calendars, or email access.
 
 Use a specific city and date window. Verify current event details with the
 linked venue or organizer; an empty search means no matching served events.
+
+## Code examples
+
+Ready-to-run examples with offline tests are in [`examples/`](examples/):
+
+- [Call the MCP server from Python](examples/mcp/python/search_events.py) or
+  [from Node](examples/mcp/typescript/search-events.mjs), keyless, for your own
+  agent or script.
+- [Every event near a point, or a family-events calendar (.ics) for a city](examples/rest/python/venunite_rest.py),
+  using the REST API with the Python standard library.
+- A [Postman collection](examples/postman/venunite-events-api.postman_collection.json)
+  for the REST API.
 
 ## Development
 

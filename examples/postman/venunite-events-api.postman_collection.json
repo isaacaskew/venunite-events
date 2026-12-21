@@ -1,0 +1,333 @@
+{
+  "info": {
+    "_postman_id": "4928534d-c4c5-5cda-b585-5fe46640cc69",
+    "name": "VenuNite Events API",
+    "description": "Ready-made requests for the VenuNite Data API (GET /v1/events).\n\n1. Set the collection variable `apiKey` to your VenuNite key (Current value only, so it is not shared). Create one at https://venunite.com/developers/keys.\n2. Send any request. A geo request (lat/lng/radius_miles) costs 5 of your 60 quota units a minute.\n3. To page, each request saves `page.nextCursor` to the `cursor` variable. Add `cursor={{cursor}}` to the same request, keep every other filter unchanged, and send again until `page.hasMore` is false.\n\nReference: https://venunite.com/developers/data-api/reference",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Default window: now through 14 days out, unless you set startsAfter/startsBefore yourself.",
+          "// While paging (cursor in the query) the same window is reused, because a cursor only works with an unchanged query.",
+          "if (!pm.collectionVariables.get('startsAfter')) {",
+          "  const paging = pm.request.url.query.has('cursor');",
+          "  if (!paging || !pm.collectionVariables.get('autoStartsAfter')) {",
+          "    const now = new Date();",
+          "    pm.collectionVariables.set('autoStartsAfter', now.toISOString());",
+          "    pm.collectionVariables.set('autoStartsBefore', new Date(now.getTime() + 14 * 864e5).toISOString());",
+          "  }",
+          "  pm.variables.set('startsAfter', pm.collectionVariables.get('autoStartsAfter'));",
+          "  pm.variables.set('startsBefore', pm.collectionVariables.get('autoStartsBefore'));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://venunite.com"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "cursor",
+      "value": ""
+    },
+    {
+      "key": "startsAfter",
+      "value": ""
+    },
+    {
+      "key": "startsBefore",
+      "value": ""
+    },
+    {
+      "key": "autoStartsAfter",
+      "value": ""
+    },
+    {
+      "key": "autoStartsBefore",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Events near a point (5 miles)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/events?lat=39.7392&lng=-104.9903&radius_miles=5&starts_after={{startsAfter}}&starts_before={{startsBefore}}&exclude_sold_out=true&limit=25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "lat",
+              "value": "39.7392"
+            },
+            {
+              "key": "lng",
+              "value": "-104.9903"
+            },
+            {
+              "key": "radius_miles",
+              "value": "5"
+            },
+            {
+              "key": "starts_after",
+              "value": "{{startsAfter}}"
+            },
+            {
+              "key": "starts_before",
+              "value": "{{startsBefore}}"
+            },
+            {
+              "key": "exclude_sold_out",
+              "value": "true"
+            },
+            {
+              "key": "limit",
+              "value": "25"
+            }
+          ]
+        },
+        "description": "Everything within 5 miles of downtown Denver in the window. radius_miles is at most 25."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has data and page', () => { pm.expect(body.data).to.be.an('array'); pm.expect(body.page).to.be.an('object'); });",
+              "// Save the cursor for paging (add cursor={{cursor}} to this request).",
+              "pm.collectionVariables.set('cursor', body.page && body.page.hasMore ? body.page.nextCursor : '');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "City calendar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/events?city=Austin&state=TX&starts_after={{startsAfter}}&starts_before={{startsBefore}}&limit=25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Austin"
+            },
+            {
+              "key": "state",
+              "value": "TX"
+            },
+            {
+              "key": "starts_after",
+              "value": "{{startsAfter}}"
+            },
+            {
+              "key": "starts_before",
+              "value": "{{startsBefore}}"
+            },
+            {
+              "key": "limit",
+              "value": "25"
+            }
+          ]
+        },
+        "description": "Every event in one city. city is the exact venue city and is case-sensitive."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has data and page', () => { pm.expect(body.data).to.be.an('array'); pm.expect(body.page).to.be.an('object'); });",
+              "// Save the cursor for paging (add cursor={{cursor}} to this request).",
+              "pm.collectionVariables.set('cursor', body.page && body.page.hasMore ? body.page.nextCursor : '');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Family events in a city",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/events?city=Denver&state=CO&category=Family&exclude_adult=true&starts_after={{startsAfter}}&starts_before={{startsBefore}}&limit=25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "city",
+              "value": "Denver"
+            },
+            {
+              "key": "state",
+              "value": "CO"
+            },
+            {
+              "key": "category",
+              "value": "Family"
+            },
+            {
+              "key": "exclude_adult",
+              "value": "true"
+            },
+            {
+              "key": "starts_after",
+              "value": "{{startsAfter}}"
+            },
+            {
+              "key": "starts_before",
+              "value": "{{startsBefore}}"
+            },
+            {
+              "key": "limit",
+              "value": "25"
+            }
+          ]
+        },
+        "description": "Family events with 18+, 21+ and adult-intent listings left out."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has data and page', () => { pm.expect(body.data).to.be.an('array'); pm.expect(body.page).to.be.an('object'); });",
+              "// Save the cursor for paging (add cursor={{cursor}} to this request).",
+              "pm.collectionVariables.set('cursor', body.page && body.page.hasMore ? body.page.nextCursor : '');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Local music only (no big ticketing sites)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/events?state=CO&category=Music&starts_after={{startsAfter}}&starts_before={{startsBefore}}&exclude_aggregators=true&limit=25",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "events"
+          ],
+          "query": [
+            {
+              "key": "state",
+              "value": "CO"
+            },
+            {
+              "key": "category",
+              "value": "Music"
+            },
+            {
+              "key": "starts_after",
+              "value": "{{startsAfter}}"
+            },
+            {
+              "key": "starts_before",
+              "value": "{{startsBefore}}"
+            },
+            {
+              "key": "exclude_aggregators",
+              "value": "true"
+            },
+            {
+              "key": "limit",
+              "value": "25"
+            }
+          ]
+        },
+        "description": "Music events across Colorado in the window, leaving out events that come from the major ticketing sites (Ticketmaster, Eventbrite, AXS and similar). This is the long-tail inventory those platforms do not carry."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('has data and page', () => { pm.expect(body.data).to.be.an('array'); pm.expect(body.page).to.be.an('object'); });",
+              "// Save the cursor for paging (add cursor={{cursor}} to this request).",
+              "pm.collectionVariables.set('cursor', body.page && body.page.hasMore ? body.page.nextCursor : '');"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
