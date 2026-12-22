@@ -3,7 +3,7 @@
   "name": "io.github.isaacaskew/venunite-events",
   "description": "Free US local event search. No signup or API key; 90-day lookahead. Paid commercial and bulk access.",
   "title": "VenuNite Events",
-  "version": "0.3.3",
+  "version": "0.5.0",
   "websiteUrl": "https://venunite.com/developers/mcp",
   "icons": [
     {
@@ -18,7 +18,7 @@
     {
       "registryType": "pypi",
       "identifier": "venunite-events",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "transport": {
         "type": "stdio"
       },
@@ -64,6 +64,8 @@
       "ticketing": "User-confirmed external checkout; no purchase, reservation or inventory guarantee.",
       "tools": [
         "search_events",
+        "create_interest_calendar",
+        "create_calendar_draft",
         "create_ticket_handoff"
       ],
       "access": {
