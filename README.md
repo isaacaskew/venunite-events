@@ -115,11 +115,15 @@ the tool list in its MCP controls.
 | Tool | What it does | Authentication |
 | --- | --- | --- |
 | `search_events` | Searches event facts and source links using location, date and interest filters | None, subject to fair-use limits |
+| `create_interest_calendar` | Returns Google, Apple and Outlook calendar subscription links and a live preview for chosen interests and areas | None, subject to fair-use limits |
+| `create_calendar_draft` | Prepares an editable calendar draft and a VenuNite preview link from interests, an area, weekdays and times | None, subject to fair-use limits |
 | `create_ticket_handoff` | Creates an attributed, preview-safe link for a selected event | A VenuNite live API key |
 
-Clients that discover every server tool will see `create_ticket_handoff`, but
-anonymous calls to it return `authentication_required`. Search results already
-include VenuNite event pages with ticket links when available.
+The two calendar tools store no account or calendar and subscribe nothing on
+their own: the user opens the returned link to preview and add it. Clients that
+discover every server tool will see `create_ticket_handoff`, but anonymous
+calls to it return `authentication_required`. Search results already include
+VenuNite event pages with ticket links when available.
 
 For optional authenticated access, create your own key at
 [VenuNite developer keys](https://venunite.com/developers/keys), then configure
